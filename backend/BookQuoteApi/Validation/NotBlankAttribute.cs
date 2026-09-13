@@ -2,9 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace BookQuoteApi.Validation;
 
-/// <summary>
-/// Rejects null, empty, and whitespace-only strings.
-/// </summary>
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter)]
 public sealed class NotBlankAttribute : ValidationAttribute
 {

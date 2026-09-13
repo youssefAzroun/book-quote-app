@@ -11,7 +11,6 @@ import { Navbar } from './layout/navbar/navbar';
 })
 export class App {
   constructor() {
-    // Apply persisted theme as soon as the root component starts.
     inject(ThemeService);
   }
 }

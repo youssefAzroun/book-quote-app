@@ -23,9 +23,7 @@ var jwtOptions = builder.Configuration.GetSection(JwtOptions.SectionName).Get<Jw
 
 if (string.IsNullOrWhiteSpace(jwtOptions.Key) || jwtOptions.Key.Length < 32)
 {
-    throw new InvalidOperationException(
-        "Jwt:Key is missing or shorter than 32 characters. " +
-        "Set a development secret with: dotnet user-secrets set \"Jwt:Key\" \"<at-least-32-random-characters>\"");
+    throw new InvalidOperationException("Jwt:Key is missing or shorter than 32 characters.");
 }
 
 if (string.IsNullOrWhiteSpace(jwtOptions.Issuer) || string.IsNullOrWhiteSpace(jwtOptions.Audience))
@@ -38,7 +36,6 @@ var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.Key)
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
-        // Allow HTTP only in Development; require HTTPS metadata elsewhere.
         options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
         options.TokenValidationParameters = new TokenValidationParameters
         {

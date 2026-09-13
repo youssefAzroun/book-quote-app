@@ -1,6 +1,5 @@
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 
-/** Rejects null, empty, and whitespace-only values (reuses the `required` error key). */
 export const notBlankValidator: ValidatorFn = (
   control: AbstractControl,
 ): ValidationErrors | null => {

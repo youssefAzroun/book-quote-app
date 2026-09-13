@@ -6,7 +6,7 @@ export function getApiErrorMessage(error: unknown, fallback: string): string {
   }
 
   if (error.status === 0) {
-    return 'Could not reach the API. Make sure the backend is running on https://book-quote-api-wq8l.onrender.com/.';
+    return 'Could not reach the API.';
   }
 
   const fromBody = extractSafeMessage(error.error);
@@ -34,7 +34,6 @@ export function getApiErrorMessage(error: unknown, fallback: string): string {
 }
 
 function extractSafeMessage(body: unknown): string | null {
-  // Ignore raw string bodies (HTML error pages, stack traces, etc.).
   if (!body || typeof body !== 'object') {
     return null;
   }
@@ -66,7 +65,6 @@ function extractSafeMessage(body: unknown): string | null {
   return null;
 }
 
-/** Drop messages that look like they contain secrets; never echo passwords/tokens. */
 function sanitizeClientMessage(message: string): string | null {
   if (
     /password\s*[:=]|bearer\s+[a-z0-9._\-]+|eyJ[a-zA-Z0-9_\-]+\.[a-zA-Z0-9_\-]+/i.test(
