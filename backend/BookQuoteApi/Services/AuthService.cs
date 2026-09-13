@@ -54,6 +54,13 @@ public class AuthService(
             return (StatusCodes.Status409Conflict, new { message = "Username is already taken." });
         }
 
+        foreach (var text in DefaultFavoriteQuotes.Texts)
+        {
+            dbContext.Quotes.Add(new Quote { Text = text, UserId = user.Id });
+        }
+
+        await dbContext.SaveChangesAsync();
+
         return (StatusCodes.Status201Created, CreateAuthResponse(user));
     }
 

@@ -73,11 +73,31 @@ builder.Services.AddScoped<AuthService>();
 
 var app = builder.Build();
 
-if (app.Environment.IsProduction())
+using (var scope = app.Services.CreateScope())
 {
-    using var scope = app.Services.CreateScope();
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    db.Database.Migrate();
+
+    if (app.Environment.IsProduction())
+    {
+        db.Database.Migrate();
+    }
+
+    var usersWithoutQuotes = db.Users
+        .Where(user => !db.Quotes.Any(quote => quote.UserId == user.Id))
+        .ToList();
+
+    if (usersWithoutQuotes.Count > 0)
+    {
+        foreach (var user in usersWithoutQuotes)
+        {
+            foreach (var text in DefaultFavoriteQuotes.Texts)
+            {
+                db.Quotes.Add(new Quote { Text = text, UserId = user.Id });
+            }
+        }
+
+        db.SaveChanges();
+    }
 }
 
 if (app.Environment.IsDevelopment())
